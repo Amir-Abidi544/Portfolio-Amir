@@ -1,0 +1,207 @@
+export type Link = { label: string; href: string };
+
+export type Experience = {
+  org: string;
+  location: string;
+  start: string;
+  end: string;
+  bullets: string[];
+};
+
+export type Project = {
+  title: string;
+  subtitle?: string;
+  description: string[];
+  highlights?: string[];
+  tech: string[];
+  links?: Link[];
+};
+
+export const portfolio = {
+  person: {
+    name: "Abidi Amir",
+    title: "Cloud & DevOps Engineer",
+    location: "Tunis",
+    email: "amir.abidi.2000@gmail.com",
+    phone: "+216 58060462",
+    links: [
+      { label: "LinkedIn", href: "https://linkedin.com/in/amir-abidi" },
+      { label: "GitHub", href: "https://github.com/Amir-Abidi544" },
+    ] satisfies Link[],
+    profile:
+      "DevOps & Cloud Engineer specializing in CI/CD, Kubernetes, and full-stack deployment, with hands-on experience building automated pipelines, containerizing applications, and deploying scalable cloud‑native systems through internships and real-world projects.",
+  },
+
+  experience: [
+    {
+      org: "Scheidt & Bachmann Maghreb",
+      location: "Tunis",
+      start: "03/2025",
+      end: "09/2025",
+      bullets: [
+        "Designed a microservices architecture with Dockerized Spring Boot backends and an Angular frontend.",
+        "Implemented CI/CD pipelines using Jenkins, GitLab, SonarQube, and Trivy.",
+        "Deployed applications on Kubernetes (Minikube) using Helm charts: Services, Ingress, HPA, ConfigMaps, and Secrets.",
+        "Configured monitoring with Prometheus and Grafana (resource & API dashboards and alerts).",
+        "Integrated Trivy for automated container vulnerability scanning.",
+        "Wrote and maintained technical documentation (deployment steps, CI/CD workflows, Kubernetes configuration).",
+      ],
+    },
+    {
+      org: "CyberPark Le KEF",
+      location: "Le Kef",
+      start: "06/2024",
+      end: "08/2024",
+      bullets: [
+        "Implemented a security solution.",
+        "Deployed and managed IDS/IPS systems.",
+        "Performed vulnerability analysis and management.",
+        "Automated basic security processes.",
+      ],
+    },
+    {
+      org: "Ashbot Futur Technology",
+      location: "Tunis",
+      start: "02/2023",
+      end: "07/2023",
+      bullets: [
+        "Implemented a remote-controlled smart home using Firebase and ThingSpeak Cloud.",
+        "Developed a mobile application for home management.",
+        "Integrated voice assistants for automation.",
+      ],
+    },
+  ] satisfies Experience[],
+
+  skills: {
+    DevOps: [
+      "Jenkins",
+      "SonarQube",
+      "Git",
+      "GitLab",
+      "GitHub Actions",
+      "CI/CD",
+      "Trivy",
+      "Load Balancing",
+      "GitOps (ArgoCD)",
+    ],
+    "Containers & Orchestration": ["Kubernetes", "Helm", "Docker", "Minikube"],
+    "Cloud & IaC": ["AWS", "Azure / AKS", "Terraform", "Ansible"],
+    Monitoring: ["Prometheus", "Grafana"],
+    "Web & Deployment": ["React", "Vercel", "OVH DNS", "REST APIs"],
+    "Programming & Scripting": ["Python", "Bash/Shell", "Java (Spring Boot basics)"],
+    Databases: ["SQL", "MySQL", "PostgreSQL", "MongoDB"],
+    "Operating Systems": ["Linux", "Windows", "Ubuntu", "CentOS7"],
+    "System Administration": ["Windows Server", "Active Directory"],
+  } as const,
+
+  personalProjects: [
+    {
+      title: "DevOps Microservices (CI/CD + Kubernetes)",
+      subtitle: "Microservices architecture with automated delivery",
+      description: [
+        "Microservices architecture with Dockerized backends and a frontend.",
+        "End-to-end CI/CD with quality gates and security scanning.",
+        "Kubernetes deployment with Helm, Ingress, autoscaling, configuration and secrets.",
+      ],
+      highlights: [
+        "CI/CD: Jenkins + GitLab + SonarQube + Trivy",
+        "K8s: Helm, Ingress, HPA, ConfigMaps, Secrets",
+        "Observability: Prometheus + Grafana dashboards & alerts",
+      ],
+      tech: [
+        "Docker",
+        "Kubernetes",
+        "Helm",
+        "Jenkins",
+        "GitLab",
+        "SonarQube",
+        "Trivy",
+        "Prometheus",
+        "Grafana",
+      ],
+    },
+    {
+      title: "Espace Cosmétologie & Soins au Laser (Freelance)",
+      subtitle: "Vercel deployment + WhatsApp API + social media + maps",
+      description: [
+        "Website for a cosmetology & laser care business with appointment/contact flow.",
+        "WhatsApp API integration, social media integration, and interactive map (carte).",
+        "Deployed on Vercel with automatic CI/CD on push and DNS configuration on OVH Cloud DNS, following a DevOps approach.",
+      ],
+      highlights: [
+        "Auto-deploy on Vercel (CI/CD automatique)",
+        "Custom domain + OVH Cloud DNS configuration",
+        "DevOps approach: repeatable deployments and environment configuration",
+      ],
+      tech: ["React", "Next.js", "Vercel", "OVH DNS", "API", "Maps"],
+    },
+    {
+      title: "Yoga Studio Website",
+      subtitle: "Production React site + deployment + custom domain",
+      description: [
+        "Production React site with multi-page routing, animations, contact form, Google Maps integration, and WhatsApp direct-link.",
+        "Deployment pipeline: GitHub → Vercel (auto-deploy on push) → custom domain with OVH DNS configuration.",
+        "SEO metadata implementation for discoverability.",
+      ],
+      tech: ["React", "JavaScript", "Vercel", "OVH DNS", "Maps", "SEO"],
+      links: [{ label: "Live", href: "https://artofmovementstudio.com" }],
+    },
+    {
+      title: "DevOps Music Web Application",
+      subtitle: "CI/CD to Kubernetes + GitOps on AWS",
+      description: [
+        "Customized and deployed a music streaming web application from GitHub.",
+        "Complete CI/CD pipeline up to Kubernetes deployment and GitOps with ArgoCD.",
+        "Hosted on AWS and integrated an external API.",
+      ],
+      tech: ["Docker", "AWS", "Jenkins", "Kubernetes", "ArgoCD", "Trivy", "API"],
+    },
+    {
+      title: "Automated Jenkins Deployment for a Web Application",
+      subtitle: "Container build/test/deploy + basic monitoring",
+      description: [
+        "Jenkins-based CI/CD pipeline for a simple web application.",
+        "Automated build, test, and deployment using Docker containers.",
+        "Basic monitoring with Prometheus and Grafana.",
+      ],
+      tech: ["Jenkins", "Docker", "Kubernetes", "Prometheus", "Grafana"],
+    },
+    {
+      title: "AKS Deployment with Azure DevOps (YAML Pipelines)",
+      subtitle: "Build & push images and deploy to AKS",
+      description: [
+        "Automated CI/CD pipeline to build and push Docker images to AKS.",
+        "Containerization and deployment using Docker and Kubernetes.",
+      ],
+      tech: ["Azure DevOps", "AKS", "Docker", "Kubernetes"],
+    },
+  ] satisfies Project[],
+
+  education: [
+    {
+      degree: "Professional Master's Degree in Network Administration and Security",
+      org: "Higher Institute of Computer Science Kef",
+      years: "2023 – 2025",
+    },
+    {
+      degree: "Bachelor's Degree in Computer Systems Engineering",
+      org: "Higher Institute of Computer Science and Management Kairouan",
+      years: "2020 – 2023",
+    },
+  ],
+
+  certifications: [
+    "Containers & Kubernetes Essentials",
+    "Introduction to Containers, Kubernetes, and OpenShift V2",
+    "Cloud Core Trust and Security with Google Cloud",
+    "Microsoft Security, Compliance, and Identity Fundamentals",
+    "CCNA1",
+  ],
+
+  languages: [
+    { name: "English", level: "C1" },
+    { name: "French", level: "C1" },
+    { name: "Arabic", level: "C2" },
+  ],
+} as const;
+
