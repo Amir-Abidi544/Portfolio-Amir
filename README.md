@@ -1,36 +1,63 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portfolio
 
-## Getting Started
+Personal portfolio built with **Next.js**, **React**, and **Tailwind CSS**.
 
-First, run the development server:
+- **Hero redesign**: animated “BlurText” name reveal, fixed menu, and theme toggle
+- **Sections**: Services (Landing pages + E‑commerce), Projects, Experience, Skills, Education, Contact
+- **Data-driven**: edit your content in `lib/portfolio-data.ts`
+
+## Tech stack
+
+- **Framework**: Next.js
+- **UI**: React + Tailwind CSS
+- **Theme**: `next-themes` (class-based dark mode)
+- **Icons**: `lucide-react`
+
+## Run locally
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start dev server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Customize content
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Most of the content is centralized in:
 
-## Learn More
+- `lib/portfolio-data.ts` (name, title, links, projects, experience, education, etc.)
 
-To learn more about Next.js, take a look at the following resources:
+Homepage UI:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `app/page.tsx`
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Global styles:
 
-## Deploy on Vercel
+- `app/globals.css`
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Build & deploy
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Build:
+
+```bash
+npm run build
+```
+
+Start production server:
+
+```bash
+npm run start
+```
+
+Deploy options:
+
+- **Vercel** (recommended for Next.js projects)
+- Any Node.js hosting that supports running `next start`

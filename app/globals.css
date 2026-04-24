@@ -1,8 +1,15 @@
 @import "tailwindcss";
 
+/* Enable class-based dark mode for Tailwind v4 */
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --mx: 50%;
+  --my: 35%;
+  --scroll: 0;
+  --hue: 225;
 }
 
 @theme inline {
@@ -20,7 +27,99 @@
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: rgb(250 250 250);
+  color: rgb(9 9 11);
+}
+
+::selection {
+  background: rgb(228 228 231);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@keyframes floaty {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(2.5%, -2.5%, 0) scale(1.06) rotate(3deg);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+}
+
+.bg-animated {
+  position: relative;
+  isolation: isolate;
+}
+
+.bg-animated::before,
+.bg-animated::after {
+  content: "";
+  position: absolute;
+  inset: -25% -10%;
+  z-index: -1;
+  filter: blur(52px);
+  opacity: 0.95;
+  animation: floaty 11s ease-in-out infinite;
+  will-change: transform;
+}
+
+.bg-animated::before {
+  background: radial-gradient(
+    55% 55% at var(--mx) var(--my),
+    hsla(var(--hue), 92%, 64%, 0.28) 0%,
+    rgba(250, 250, 250, 0) 60%
+  );
+}
+
+.bg-animated::after {
+  animation-duration: 14s;
+  background: radial-gradient(
+    45% 45% at calc(100% - var(--mx)) calc(10% + (var(--scroll) * 70%)),
+    hsla(calc(var(--hue) - 70), 85%, 52%, 0.20) 0%,
+    rgba(250, 250, 250, 0) 55%
+  );
+}
+
+/* extra soft layer for a more premium depth */
+.bg-animated {
+  background-image: radial-gradient(
+    40% 40% at calc(30% + (var(--scroll) * 40%)) 65%,
+    hsla(calc(var(--hue) + 85), 90%, 70%, 0.10) 0%,
+    rgba(250, 250, 250, 0) 62%
+  );
+}
+
+.dark .bg-animated {
+  background-image: radial-gradient(
+    40% 40% at 55% 65%,
+    rgba(244, 114, 182, 0.06) 0%,
+    rgba(0, 0, 0, 0) 62%
+  );
+}
+
+.dark .bg-animated::before {
+  background: radial-gradient(
+    55% 55% at 20% 20%,
+    rgba(99, 102, 241, 0.22) 0%,
+    rgba(0, 0, 0, 0) 60%
+  );
+}
+
+.dark .bg-animated::after {
+  background: radial-gradient(
+    45% 45% at 80% 20%,
+    rgba(16, 185, 129, 0.16) 0%,
+    rgba(0, 0, 0, 0) 55%
+  );
 }

@@ -29,7 +29,7 @@ export const portfolio = {
       { label: "GitHub", href: "https://github.com/Amir-Abidi544" },
     ] satisfies Link[],
     profile:
-      "DevOps & Cloud Engineer specializing in CI/CD, Kubernetes, and full-stack deployment, with hands-on experience building automated pipelines, containerizing applications, and deploying scalable cloud‑native systems through internships and real-world projects.",
+      "Cloud & DevOps Engineer focused on building secure, reliable delivery pipelines and production-ready Kubernetes platforms. I help teams ship faster with automated CI/CD, containerization, GitOps, observability, and cloud best practices—turning ideas into scalable, maintainable deployments.",
   },
 
   experience: [
@@ -124,9 +124,9 @@ export const portfolio = {
       title: "Espace Cosmétologie & Soins au Laser (Freelance)",
       subtitle: "Vercel deployment + WhatsApp API + social media + maps",
       description: [
-        "Website for a cosmetology & laser care business with appointment/contact flow.",
-        "WhatsApp API integration, social media integration, and interactive map (carte).",
-        "Deployed on Vercel with automatic CI/CD on push and DNS configuration on OVH Cloud DNS, following a DevOps approach.",
+        "Business website for a cosmetology & laser care center with a conversion-focused contact flow.",
+        "WhatsApp API integration, social media links, and interactive map (carte) for location and directions.",
+        "Deployed on Vercel with automatic CI/CD on push, plus custom domain and OVH Cloud DNS configuration using a DevOps approach.",
       ],
       highlights: [
         "Auto-deploy on Vercel (CI/CD automatique)",
@@ -134,6 +134,7 @@ export const portfolio = {
         "DevOps approach: repeatable deployments and environment configuration",
       ],
       tech: ["React", "Next.js", "Vercel", "OVH DNS", "API", "Maps"],
+      links: [{ label: "Live", href: "https://monafazacenter.vercel.app" }],
     },
     {
       title: "Yoga Studio Website",
