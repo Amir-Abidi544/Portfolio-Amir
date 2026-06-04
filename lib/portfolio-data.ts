@@ -29,8 +29,7 @@ export const portfolio = {
       { label: "GitHub", href: "https://github.com/Amir-Abidi544" },
     ] satisfies Link[],
     profile:
-      "Cloud & DevOps Engineer focused on building secure, reliable delivery pipelines and production-ready Kubernetes platforms. I help teams ship faster with automated CI/CD, containerization, GitOps, observability, and cloud best practices—turning ideas into scalable, maintainable deployments.",
-  },
+      "Cloud & DevOps Engineer focused on designing and automating cloud-native systems. I build production-ready Kubernetes environments and CI/CD pipelines to improve reliability, scalability, and deployment efficiency. My interests include GitOps, observability, distributed systems, cloud architecture, and AI-driven automation, with a strong focus on engineering best practices and continuous improvement. I am also interested in how AI can enhance infrastructure automation and software delivery workflows.", },
 
   experience: [
     {
