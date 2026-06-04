@@ -20,7 +20,7 @@ export type Project = {
 export const portfolio = {
   person: {
     name: "Abidi Amir",
-    title: "Cloud & DevOps Engineer",
+    title: "Computer Systems Engineering Graduate",
     location: "Tunis",
     email: "amir.abidi.2000@gmail.com",
     phone: "+216 58060462",
@@ -179,11 +179,11 @@ export const portfolio = {
   ] satisfies Project[],
 
   education: [
-    {
-      degree: "Professional Master's Degree in Network Administration and Security",
-      org: "Higher Institute of Computer Science Kef",
-      years: "2023 – 2025",
-    },
+    //{
+     // degree: "Professional Master's Degree in Network Administration and Security",
+     // org: "Higher Institute of Computer Science Kef",
+      //years: "2023 – 2025",
+    //},
     {
       degree: "Bachelor's Degree in Computer Systems Engineering",
       org: "Higher Institute of Computer Science and Management Kairouan",
@@ -196,12 +196,12 @@ export const portfolio = {
     "Introduction to Containers, Kubernetes, and OpenShift V2",
     "Cloud Core Trust and Security with Google Cloud",
     "Microsoft Security, Compliance, and Identity Fundamentals",
-    "CCNA1",
+    "CCNA1/CCNA2",
   ],
 
   languages: [
-    { name: "English", level: "C1" },
-    { name: "French", level: "C1" },
+    { name: "English", level: "B2" },
+    { name: "French", level: "B2" },
     { name: "Arabic", level: "C2" },
   ],
 } as const;
