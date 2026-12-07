@@ -20,7 +20,7 @@ export type Project = {
 export const portfolio = {
   person: {
     name: "Abidi Amir",
-    title: "Computer Systems Engineering Graduate",
+    title: "Computer Systems Engineering",
     location: "Tunis",
     email: "amir.abidi.2000@gmail.com",
     phone: "+216 58060462",
@@ -178,11 +178,11 @@ export const portfolio = {
   ] satisfies Project[],
 
   education: [
-    //{
-     // degree: "Professional Master's Degree in Network Administration and Security",
-     // org: "Higher Institute of Computer Science Kef",
-      //years: "2023 – 2025",
-    //},
+    {
+      degree: "Professional Master's Degree in Network Administration and Security",
+      org: "Higher Institute of Computer Science Kef",
+      years: "2023 – 2025",
+    },
     {
       degree: "Bachelor's Degree in Computer Systems Engineering",
       org: "Higher Institute of Computer Science and Management Kairouan",

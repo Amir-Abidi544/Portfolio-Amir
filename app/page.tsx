@@ -142,13 +142,7 @@ export default function Home() {
     ];
 
   return (
-    <div
-      className="min-h-full transition-colors"
-      style={{
-        backgroundColor: isDark ? "hsl(0 0% 0%)" : "hsl(0 0% 98%)",
-        color: isDark ? "hsl(0 0% 100%)" : "hsl(0 0% 10%)",
-      }}
-    >
+    <div className="min-h-full bg-[hsl(0_0%_98%)] text-[hsl(0_0%_10%)] transition-colors dark:bg-black dark:text-white">
       <BackgroundFX />
 
       <header className="fixed top-0 left-0 right-0 z-50 px-6 py-6">
@@ -171,33 +165,17 @@ export default function Home() {
             {isMenuOpen ? (
               <div
                 ref={menuRef}
-                className="absolute top-full left-0 w-[200px] md:w-[240px] border-none shadow-2xl mt-2 ml-4 p-4 rounded-lg z-[100]"
-                style={{
-                  backgroundColor: isDark ? "hsl(0 0% 0%)" : "hsl(0 0% 98%)",
-                }}
+                className="absolute top-full left-0 z-[100] mt-2 ml-4 w-[200px] rounded-lg border-none bg-[hsl(0_0%_98%)] p-4 shadow-2xl md:w-[240px] dark:bg-black"
               >
                 {menuItems.map((item) => (
                   <a
                     key={item.label}
                     href={item.href}
-                    className="block text-lg md:text-xl font-bold tracking-tight py-1.5 px-2 cursor-pointer transition-colors duration-300"
-                    style={{
-                      color: item.highlight
-                        ? ACCENT
-                        : isDark
-                          ? "hsl(0 0% 100%)"
-                          : "hsl(0 0% 10%)",
-                    }}
-                    onMouseEnter={(e) => {
-                      e.currentTarget.style.color = ACCENT;
-                    }}
-                    onMouseLeave={(e) => {
-                      e.currentTarget.style.color = item.highlight
-                        ? ACCENT
-                        : isDark
-                          ? "hsl(0 0% 100%)"
-                          : "hsl(0 0% 10%)";
-                    }}
+                    className={`block cursor-pointer px-2 py-1.5 text-lg font-bold tracking-tight transition-colors duration-300 hover:text-[#C3E41D] md:text-xl ${
+                      item.highlight
+                        ? "text-[#C3E41D]"
+                        : "text-[hsl(0_0%_10%)] dark:text-white"
+                    }`}
                     onClick={() => setIsMenuOpen(false)}
                   >
                     {item.label}
@@ -208,15 +186,11 @@ export default function Home() {
           </div>
 
           <button
-            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            className="text-4xl select-none"
+            type="button"
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            className="cursor-pointer border-none bg-transparent p-0 text-4xl text-[hsl(0_0%_10%)] select-none dark:text-white"
             style={{
-              color: isDark ? "hsl(0 0% 100%)" : "hsl(0 0% 10%)",
               fontFamily: "'Brush Script MT', 'Lucida Handwriting', cursive",
-              background: 'none',
-              border: 'none',
-              cursor: 'pointer',
-              padding: 0,
             }}
             aria-label="Back to top"
           >
@@ -226,19 +200,10 @@ export default function Home() {
           <button
             type="button"
             onClick={toggleTheme}
-            className="relative w-16 h-8 rounded-full hover:opacity-80 transition-opacity"
-            style={{
-              backgroundColor: isDark ? "hsl(0 0% 15%)" : "hsl(0 0% 90%)",
-            }}
+            className="relative h-8 w-16 rounded-full bg-[hsl(0_0%_90%)] transition-opacity hover:opacity-80 dark:bg-[hsl(0_0%_15%)]"
             aria-label="Toggle theme"
           >
-            <div
-              className="absolute top-1 left-1 w-6 h-6 rounded-full transition-transform duration-300"
-              style={{
-                backgroundColor: isDark ? "hsl(0 0% 100%)" : "hsl(0 0% 10%)",
-                transform: isDark ? "translateX(2rem)" : "translateX(0)",
-              }}
-            />
+            <div className="absolute top-1 left-1 h-6 w-6 rounded-full bg-[hsl(0_0%_10%)] transition-transform duration-300 dark:translate-x-8 dark:bg-white" />
           </button>
         </nav>
       </header>
