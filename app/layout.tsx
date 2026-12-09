@@ -1,24 +1,32 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { DM_Sans, JetBrains_Mono, Syne } from "next/font/google";
 import "./globals.css";
 import { portfolio } from "@/lib/portfolio-data";
 import { ThemeProvider } from "@/components/ThemeProvider";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const display = Syne({
+  variable: "--font-display",
   subsets: ["latin"],
+  weight: ["500", "600", "700", "800"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const body = DM_Sans({
+  variable: "--font-body",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+});
+
+const mono = JetBrains_Mono({
+  variable: "--font-mono",
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
 });
 
 export const metadata: Metadata = {
-  title: `${portfolio.person.name} — ${portfolio.person.title}`,
+  title: `${portfolio.person.name} — Cloud & DevOps Engineer`,
   description: portfolio.person.profile,
   openGraph: {
-    title: `${portfolio.person.name} — ${portfolio.person.title}`,
+    title: `${portfolio.person.name} — Cloud & DevOps Engineer`,
     description: portfolio.person.profile,
     type: "website",
   },
@@ -32,11 +40,11 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${display.variable} ${body.variable} ${mono.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <body
-        className="flex min-h-full flex-col bg-zinc-50 text-zinc-950 dark:bg-black dark:text-zinc-50"
+        className="flex min-h-full flex-col bg-[var(--background)] text-[var(--foreground)]"
         suppressHydrationWarning
       >
         <ThemeProvider>{children}</ThemeProvider>

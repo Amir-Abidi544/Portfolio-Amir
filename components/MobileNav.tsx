@@ -37,7 +37,7 @@ export function MobileNav() {
         aria-controls={dialogId}
         aria-expanded={open}
         onClick={() => setOpen(true)}
-        className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-zinc-200 bg-white text-zinc-950 shadow-sm hover:bg-zinc-50 dark:border-white/15 dark:bg-zinc-950 dark:text-zinc-50 dark:hover:bg-zinc-900"
+        className="inline-flex h-10 w-10 items-center justify-center border border-[var(--panel-border)] bg-transparent text-[var(--foreground)] hover:border-[var(--accent)]"
       >
         <span className="sr-only">Open menu</span>
         <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5">
@@ -61,18 +61,18 @@ export function MobileNav() {
           <button
             type="button"
             aria-label="Close menu"
-            className="absolute inset-0 bg-black/30 backdrop-blur-sm"
+            className="absolute inset-0 bg-black/30"
             onClick={() => setOpen(false)}
           />
 
-          <div className="absolute left-0 right-0 top-3 mx-3 overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-xl dark:border-white/10 dark:bg-zinc-950">
-            <div className="flex items-center justify-between px-4 py-3">
-              <p className="text-sm font-semibold text-zinc-950 dark:text-zinc-50">
+          <div className="absolute left-0 right-0 top-3 mx-3 overflow-hidden border border-[var(--panel-border)] bg-[var(--background)]">
+            <div className="flex items-center justify-between px-4 py-3 border-b border-[var(--panel-border)]">
+              <p className="font-mono-accent text-sm font-semibold uppercase tracking-[0.2em] text-[var(--foreground)]">
                 Menu
               </p>
               <button
                 type="button"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-zinc-200 bg-white text-zinc-950 shadow-sm hover:bg-zinc-50 dark:border-white/15 dark:bg-zinc-950 dark:text-zinc-50 dark:hover:bg-zinc-900"
+                className="inline-flex h-9 w-9 items-center justify-center border border-[var(--panel-border)] bg-transparent text-[var(--foreground)] hover:border-[var(--accent)]"
                 onClick={() => setOpen(false)}
               >
                 <span className="sr-only">Close</span>
@@ -92,7 +92,7 @@ export function MobileNav() {
                 <a
                   key={it.href}
                   href={it.href}
-                  className="block rounded-xl px-3 py-3 text-sm font-semibold text-zinc-800 hover:bg-zinc-50 dark:text-zinc-200 dark:hover:bg-zinc-900"
+                  className="block border-b border-[var(--panel-border)]/60 px-3 py-3 font-display text-lg font-semibold uppercase tracking-tight text-[var(--foreground)] transition-colors hover:text-[var(--accent)] last:border-b-0"
                   onClick={() => setOpen(false)}
                 >
                   {it.label}

@@ -48,7 +48,7 @@ export function ThemeToggle() {
     <button
       type="button"
       aria-label="Toggle theme"
-      className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-zinc-200 bg-white text-zinc-950 shadow-sm hover:bg-zinc-50 dark:border-white/15 dark:bg-zinc-950 dark:text-zinc-50 dark:hover:bg-zinc-900"
+      className="inline-flex h-9 w-9 items-center justify-center border border-[var(--panel-border)] bg-transparent text-[var(--foreground)] hover:border-[var(--accent)]"
       onClick={() => setTheme(isDark ? "light" : "dark")}
     >
       <span className="sr-only">Toggle theme</span>

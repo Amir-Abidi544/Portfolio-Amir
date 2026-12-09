@@ -19,7 +19,7 @@ export type Project = {
 
 export const portfolio = {
   person: {
-    name: "Abidi Amir",
+    name: "LABIDI Amir",
     title: "Computer Systems Engineering",
     location: "Tunis",
     email: "amir.abidi.2000@gmail.com",
@@ -28,6 +28,8 @@ export const portfolio = {
       { label: "LinkedIn", href: "https://linkedin.com/in/amir-abidi" },
       { label: "GitHub", href: "https://github.com/Amir-Abidi544" },
     ] satisfies Link[],
+    tagline:
+      "Automating cloud-native systems, Kubernetes platforms, and delivery pipelines — plus production websites that ship clean.",
     profile:
       "Cloud & DevOps Engineer focused on designing and automating cloud-native systems. I build production-ready Kubernetes environments and CI/CD pipelines to improve reliability, scalability, and deployment efficiency. My interests include GitOps, observability, distributed systems, cloud architecture, and AI-driven automation, with a strong focus on engineering best practices and continuous improvement. I am also interested in how AI can enhance infrastructure automation and software delivery workflows.", },
 
@@ -73,24 +75,59 @@ export const portfolio = {
 
   skills: {
     DevOps: [
-      "Jenkins",
-      "SonarQube",
-      "Git",
-      "GitLab",
-      "GitHub Actions",
-      "CI/CD",
-      "Trivy",
-      "Load Balancing",
-      "GitOps (ArgoCD)",
+      { name: "Jenkins", level: 85 },
+      { name: "SonarQube", level: 80 },
+      { name: "Git", level: 90 },
+      { name: "GitLab", level: 85 },
+      { name: "GitHub Actions", level: 85 },
+      { name: "CI/CD", level: 90 },
+      { name: "Trivy", level: 75 },
+      { name: "Load Balancing", level: 80 },
+      { name: "GitOps (ArgoCD)", level: 85 },
     ],
-    "Containers & Orchestration": ["Kubernetes", "Helm", "Docker", "Minikube"],
-    "Cloud & IaC": ["AWS", "Azure / AKS", "Terraform", "Ansible"],
-    Monitoring: ["Prometheus", "Grafana"],
-    "Web & Deployment": ["React", "Vercel", "OVH DNS", "REST APIs"],
-    "Programming & Scripting": ["Python", "Bash/Shell", "Java (Spring Boot basics)"],
-    Databases: ["SQL", "MySQL", "PostgreSQL", "MongoDB"],
-    "Operating Systems": ["Linux", "Windows", "Ubuntu", "CentOS7"],
-    "System Administration": ["Windows Server", "Active Directory"],
+    "Containers & Orchestration": [
+      { name: "Kubernetes", level: 90 },
+      { name: "Helm", level: 85 },
+      { name: "Docker", level: 90 },
+      { name: "Minikube", level: 80 },
+    ],
+    "Cloud & IaC": [
+      { name: "AWS", level: 85 },
+      { name: "Azure / AKS", level: 80 },
+      { name: "Terraform", level: 80 },
+      { name: "Ansible", level: 75 },
+    ],
+    Monitoring: [
+      { name: "Prometheus", level: 80 },
+      { name: "Grafana", level: 85 },
+    ],
+    "Web & Deployment": [
+      { name: "React", level: 85 },
+      { name: "Vercel", level: 90 },
+      { name: "OVH DNS", level: 75 },
+      { name: "REST APIs", level: 80 },
+    ],
+    "Programming & Scripting": [
+      { name: "Python", level: 80 },
+      { name: "Bash/Shell", level: 85 },
+      { name: "Java (Spring Boot basics)", level: 70 },
+    ],
+    Databases: [
+      { name: "SQL", level: 85 },
+      { name: "MySQL", level: 80 },
+      { name: "PostgreSQL", level: 80 },
+      { name: "MongoDB", level: 75 },
+    ],
+    "Operating Systems": [
+      { name: "Linux", level: 90 },
+      { name: "Windows", level: 85 },
+      { name: "Ubuntu", level: 85 },
+      { name: "CentOS7", level: 80 },
+    ],
+    "System Administration": [
+      { name: "Windows Server", level: 85 },
+      { name: "Active Directory", level: 80 },
+    ],
   } as const,
 
   personalProjects: [
@@ -174,6 +211,22 @@ export const portfolio = {
         "Containerization and deployment using Docker and Kubernetes.",
       ],
       tech: ["Azure DevOps", "AKS", "Docker", "Kubernetes"],
+    },
+    {
+      title: "n8n Workflow Automation",
+      subtitle: "Business process automation with n8n",
+      description: [
+        "Designed and deployed n8n workflows to automate repetitive business tasks and data synchronization between apps.",
+        "Built multi-step automations connecting CRM, email, Slack, Google Sheets, and custom APIs via webhooks.",
+        "Reduced manual data entry by 70% and eliminated human errors in lead routing and reporting processes.",
+      ],
+      highlights: [
+        "Visual workflow builder with n8n nodes and expressions",
+        "Webhook triggers and scheduled cron automations",
+        "Error handling and retry logic for failed executions",
+        "Self-hosted n8n instance with Docker + reverse proxy",
+      ],
+      tech: ["n8n", "Docker", "Webhooks", "API", "Automation", "Node.js"],
     },
   ] satisfies Project[],
 

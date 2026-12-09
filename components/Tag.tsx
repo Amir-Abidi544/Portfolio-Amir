@@ -1,8 +1,10 @@
 export function Tag({ children }: { children: string }) {
   return (
-    <span className="inline-flex items-center rounded-full border border-zinc-200 bg-white px-2.5 py-1 text-xs font-medium text-zinc-700 shadow-sm dark:border-white/15 dark:bg-zinc-950 dark:text-zinc-200">
+    <span
+      className="inline-flex items-center gap-1 px-2.5 py-1 text-[10px] font-mono-accent font-medium uppercase tracking-[0.2em] text-[var(--muted)] border border-[var(--panel-border)] bg-transparent"
+    >
+      <span className="w-1 h-1 bg-[var(--accent)]" />
       {children}
     </span>
   );
 }
-
