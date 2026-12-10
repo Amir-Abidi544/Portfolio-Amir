@@ -9,12 +9,14 @@ export function Section({
   title,
   children,
   delay = 0,
+  titleVariant = "section",
 }: {
   id?: string;
   eyebrow?: string;
   title: string;
   children: ReactNode;
   delay?: number;
+  titleVariant?: "section" | "project" | "service" | "experience";
 }) {
   const ref = useRef<HTMLElement>(null);
   const delayMs = delay * 100;
@@ -37,6 +39,13 @@ export function Section({
     return () => observer.disconnect();
   }, []);
 
+  const titleClassMap = {
+    section: "title-display title-display--section title-accent-line",
+    project: "title-display title-display--project",
+    service: "title-display title-display--service",
+    experience: "title-display title-display--experience",
+  };
+
   return (
     <section
       id={id}
@@ -48,11 +57,9 @@ export function Section({
         <div className="py-16 sm:py-20">
           <div className="flex items-baseline gap-3 sm:flex-col sm:items-start">
             {eyebrow ? (
-              <p className="font-mono-accent text-[10px] font-medium uppercase tracking-[0.35em] text-[var(--muted)]">
-                {eyebrow}
-              </p>
+              <p className="title-subtitle">{eyebrow}</p>
             ) : null}
-            <h2 className="font-display text-3xl font-extrabold tracking-tight text-[var(--foreground)] sm:text-4xl uppercase">
+            <h2 className={`${titleClassMap[titleVariant]} text-[var(--foreground)]`}>
               {title}
             </h2>
           </div>

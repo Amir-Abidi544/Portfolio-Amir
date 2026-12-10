@@ -21,7 +21,7 @@ export function ProjectCard({
 
         <div>
           <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-            <h3 className="font-display text-balance text-2xl font-extrabold tracking-tight text-[var(--foreground)] transition-colors group-hover:text-[var(--accent)] sm:text-3xl">
+            <h3 className="title-display title-display--project title-accent-line text-[var(--foreground)] transition-colors group-hover:text-[var(--accent)]">
               {project.title}
             </h3>
             {project.links?.[0] ? (

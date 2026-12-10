@@ -6,12 +6,11 @@ import Image from "next/image";
 import { useTheme } from "next-themes";
 import { BackgroundFX } from "@/components/BackgroundFX";
 import { Cursor } from "@/components/Cursor";
-import { ParticleTrail } from "@/components/ParticleTrail";
-import { Spotlight } from "@/components/Spotlight";
 import { Magnetic } from "@/components/Magnetic";
 import { Section } from "@/components/Section";
 import { ProjectCard } from "@/components/ProjectCard";
 import { Tag } from "@/components/Tag";
+import { BackgroundMotion } from "@/components/BackgroundMotion";
 import { portfolio } from "@/lib/portfolio-data";
 
 const ACCENT = "#C3E41D";
@@ -210,10 +209,9 @@ export default function Home() {
 
   return (
     <div className="site-shell min-h-full text-[var(--foreground)] transition-colors">
+      <BackgroundMotion />
       <BackgroundFX />
       <Cursor />
-      <ParticleTrail />
-      <Spotlight />
       <div className="scroll-progress" style={{ width: `${scrollProgress}%` }} />
 
       <header
@@ -399,13 +397,13 @@ export default function Home() {
           </button>
         </section>
 
-        <Section id="about" eyebrow="About Me" title="About" delay={0}>
+        <Section id="about" eyebrow="About Me" title="About" delay={0} titleVariant="section">
           <div className="max-w-3xl text-sm leading-8 text-[var(--foreground)]/90 sm:text-base">
             {portfolio.person.profile}
           </div>
         </Section>
 
-        <Section id="services" eyebrow="What I build" title="Services" delay={1}>
+        <Section id="services" eyebrow="What I build" title="Services" delay={1} titleVariant="section">
           <div className="space-y-0">
             {services.map((s) => (
               <article
@@ -436,7 +434,7 @@ export default function Home() {
           </div>
         </Section>
 
-        <Section id="projects" eyebrow="Work" title="Projects & freelance" delay={2}>
+        <Section id="projects" eyebrow="Work" title="Projects & freelance" delay={2} titleVariant="project">
           <div>
             {portfolio.personalProjects.map((p) => (
               <ProjectCard key={p.title} project={p} />
@@ -444,7 +442,7 @@ export default function Home() {
           </div>
         </Section>
 
-        <Section id="experience" eyebrow="Career" title="Experience" delay={3}>
+        <Section id="experience" eyebrow="Career" title="Experience" delay={3} titleVariant="experience">
           <div className="space-y-0">
             {portfolio.experience.map((e, i) => (
               <article
@@ -482,7 +480,7 @@ export default function Home() {
           </div>
         </Section>
 
-        <Section id="skills" eyebrow="Toolkit" title="Technical skills" delay={4}>
+        <Section id="skills" eyebrow="Toolkit" title="Technical skills" delay={4} titleVariant="section">
           <div className="space-y-8">
             {Object.entries(portfolio.skills).map(([group, items]) => (
               <div key={group}>
@@ -524,7 +522,7 @@ export default function Home() {
           </div>
         </Section>
 
-        <Section id="education" eyebrow="Background" title="Education, certifications & languages" delay={5}>
+        <Section id="education" eyebrow="Background" title="Education, certifications & languages" delay={5} titleVariant="section">
           <div className="space-y-0">
             {[
               {
@@ -581,7 +579,7 @@ export default function Home() {
           </div>
         </Section>
 
-        <Section id="contact" eyebrow="Let’s talk" title="Contact" delay={6}>
+        <Section id="contact" eyebrow="Let’s talk" title="Contact" delay={6} titleVariant="section">
           <div className="sheet-panel overflow-hidden p-8 sm:p-12 border-[var(--panel-border)]">
             <div className="grid gap-8 lg:grid-cols-[1fr_400px]">
               <div className="max-w-xl">
@@ -663,3 +661,4 @@ export default function Home() {
     </div>
   );
 }
+
