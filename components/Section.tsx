@@ -1,69 +1,34 @@
-"use client";
-
 import type { ReactNode } from "react";
-import { useEffect, useRef } from "react";
 
 export function Section({
   id,
-  eyebrow,
+  index,
   title,
+  intro,
   children,
-  delay = 0,
-  titleVariant = "section",
 }: {
-  id?: string;
-  eyebrow?: string;
+  id: string;
+  index: number;
   title: string;
+  intro?: string;
   children: ReactNode;
-  delay?: number;
-  titleVariant?: "section" | "project" | "service" | "experience";
 }) {
-  const ref = useRef<HTMLElement>(null);
-  const delayMs = delay * 100;
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry?.isIntersecting) {
-          el.classList.add("is-visible");
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.15 },
-    );
-
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
-  const titleClassMap = {
-    section: "title-display title-display--section title-accent-line",
-    project: "title-display title-display--project",
-    service: "title-display title-display--service",
-    experience: "title-display title-display--experience",
-  };
-
   return (
-    <section
-      id={id}
-      ref={ref}
-      className={`scroll-mt-24 relative mb-20`}
-      style={{ transitionDelay: `${delayMs}ms` }}
-    >
-      <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="py-16 sm:py-20">
-          <div className="flex items-baseline gap-3 sm:flex-col sm:items-start">
-            {eyebrow ? (
-              <p className="title-subtitle">{eyebrow}</p>
-            ) : null}
-            <h2 className={`${titleClassMap[titleVariant]} text-[var(--foreground)]`}>
+    <section id={id} className="scroll-mt-16 border-t border-hairline">
+      <div className="mx-auto w-full max-w-6xl px-6 py-20 lg:px-8 lg:py-24">
+        <div className="grid gap-8 lg:grid-cols-[200px_1fr] lg:gap-12">
+          <header className="lg:sticky lg:top-24 lg:self-start">
+            <p className="font-mono text-xs text-muted tabular-nums">
+              {String(index).padStart(2, "0")}
+            </p>
+            <h2 className="mt-2 text-[28px] leading-tight font-medium tracking-[-0.01em] text-foreground">
               {title}
             </h2>
-          </div>
-          <div className="mt-8">{children}</div>
+            {intro ? (
+              <p className="mt-2 text-sm leading-5 text-secondary">{intro}</p>
+            ) : null}
+          </header>
+          <div className="min-w-0">{children}</div>
         </div>
       </div>
     </section>

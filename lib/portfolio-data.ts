@@ -218,7 +218,7 @@ export const portfolio = {
       description: [
         "Designed and deployed n8n workflows to automate repetitive business tasks and data synchronization between apps.",
         "Built multi-step automations connecting CRM, email, Slack, Google Sheets, and custom APIs via webhooks.",
-        "Reduced manual data entry by 70% and eliminated human errors in lead routing and reporting processes.",
+        "Reduced manual data entry and removed human error from lead routing and reporting.",
       ],
       highlights: [
         "Visual workflow builder with n8n nodes and expressions",

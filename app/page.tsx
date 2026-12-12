@@ -1,428 +1,335 @@
 "use client";
 
-import React, { useEffect, useMemo, useRef, useState } from "react";
-import { Menu, X, ChevronDown, ArrowUpRight } from "lucide-react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import { useTheme } from "next-themes";
-import { BackgroundFX } from "@/components/BackgroundFX";
-import { Cursor } from "@/components/Cursor";
-import { Magnetic } from "@/components/Magnetic";
+import { ArrowUpRight, Check, Menu, Moon, Sun, X } from "lucide-react";
 import { Section } from "@/components/Section";
 import { ProjectCard } from "@/components/ProjectCard";
 import { Tag } from "@/components/Tag";
-import { BackgroundMotion } from "@/components/BackgroundMotion";
 import { portfolio } from "@/lib/portfolio-data";
-
-const ACCENT = "#C3E41D";
-
-interface BlurTextProps {
-  text: string;
-  delay?: number;
-  animateBy?: "words" | "letters";
-  direction?: "top" | "bottom";
-  className?: string;
-  style?: React.CSSProperties;
-}
-
-const BlurText: React.FC<BlurTextProps> = ({
-  text,
-  delay = 50,
-  animateBy = "words",
-  direction = "top",
-  className = "",
-  style,
-}) => {
-  const [inView, setInView] = useState(false);
-  const ref = useRef<HTMLParagraphElement>(null);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry?.isIntersecting) setInView(true);
-      },
-      { threshold: 0.1 },
-    );
-
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
-  const segments = useMemo(() => {
-    return animateBy === "words" ? text.split(" ") : text.split("");
-  }, [text, animateBy]);
-
-  return (
-    <p ref={ref} className={`inline-flex flex-wrap ${className}`} style={style}>
-      {segments.map((segment, i) => (
-        <span
-          key={`${segment}-${i}`}
-          style={{
-            display: "inline-block",
-            filter: inView ? "blur(0px)" : "blur(10px)",
-            opacity: inView ? 1 : 0,
-            transform: inView
-              ? "translateY(0)"
-              : `translateY(${direction === "top" ? "-20px" : "20px"})`,
-            transition: `all 0.5s ease-out ${i * delay}ms`,
-          }}
-        >
-          {segment}
-          {animateBy === "words" && i < segments.length - 1 ? "\u00A0" : ""}
-        </span>
-      ))}
-    </p>
-  );
-};
-
-function useNameParts(name: string) {
-  return useMemo(() => {
-    const parts = name.trim().split(/\s+/).filter(Boolean);
-    if (parts.length === 0) return { line1: "YOUR", line2: "NAME" };
-    if (parts.length === 1) return { line1: parts[0]!, line2: "" };
-    return { line1: parts[0]!, line2: parts.slice(1).join(" ") };
-  }, [name]);
-}
 
 const services = [
   {
-    n: "01",
-    label: "Cloud platforms",
     title: "Cloud-native systems",
-    copy: "Design and automate reliable cloud environments with Kubernetes, Helm, and infrastructure as code.",
+    copy: "Design and automate reliable cloud environments with Kubernetes, Helm and infrastructure as code.",
     tags: ["AWS", "Azure / AKS", "Terraform", "Kubernetes"],
   },
   {
-    n: "02",
-    label: "Delivery",
-    title: "CI/CD & GitOps",
-    copy: "Ship faster with pipelines, quality gates, security scanning, and GitOps workflows that stay maintainable.",
+    title: "CI/CD and GitOps",
+    copy: "Pipelines with quality gates, security scanning and GitOps workflows that stay maintainable as the team grows.",
     tags: ["Jenkins", "GitHub Actions", "ArgoCD", "Trivy"],
   },
   {
-    n: "03",
-    label: "Web products",
-    title: "Landing & e-commerce sites",
-    copy: "Production websites with clean UX, maps, WhatsApp flows, custom domains, and automated Vercel deploys.",
+    title: "Landing and e-commerce sites",
+    copy: "Production websites with clear UX, maps, WhatsApp contact flows, custom domains and automated Vercel deploys.",
     tags: ["Next.js", "React", "Vercel", "SEO"],
   },
 ];
 
+// The deploy log in the hero: the stages Amir builds, with the tools from the experience section.
+const pipeline = [
+  { stage: "Build", tool: "Docker" },
+  { stage: "Quality gate", tool: "SonarQube" },
+  { stage: "Image scan", tool: "Trivy" },
+  { stage: "Release", tool: "Helm" },
+  { stage: "Deploy", tool: "Kubernetes" },
+  { stage: "Sync", tool: "ArgoCD" },
+];
+
+const stats = [
+  { value: "12+", label: "Freelance and personal projects" },
+  { value: "2+", label: "Years in cloud and DevOps" },
+  { value: "6+", label: "Certifications" },
+];
+
+const sections = [
+  { id: "about", label: "About" },
+  { id: "services", label: "Services" },
+  { id: "projects", label: "Projects" },
+  { id: "experience", label: "Experience" },
+  { id: "skills", label: "Skills" },
+  { id: "education", label: "Education" },
+  { id: "contact", label: "Contact" },
+];
+
+const navLinks = sections.filter((s) =>
+  ["services", "projects", "experience", "skills"].includes(s.id),
+);
+
+function titleCase(word: string) {
+  return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
+}
+
+function ThemeButton() {
+  const { resolvedTheme, setTheme } = useTheme();
+  return (
+    <button
+      type="button"
+      onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
+      className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-secondary transition-colors duration-150 hover:bg-raised hover:text-foreground"
+      aria-label="Toggle theme"
+    >
+      <Sun className="hidden h-[18px] w-[18px] dark:block" strokeWidth={1.5} />
+      <Moon className="h-[18px] w-[18px] dark:hidden" strokeWidth={1.5} />
+    </button>
+  );
+}
+
 export default function Home() {
-  const { theme, setTheme, systemTheme } = useTheme();
-  const resolvedTheme = theme === "system" ? systemTheme : theme;
-  const isDark = resolvedTheme !== "light";
+  const { person } = portfolio;
+  const displayName = person.name.trim().split(/\s+/).map(titleCase).join(" ");
 
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [scrollProgress, setScrollProgress] = useState(0);
-  const [parallaxPos, setParallaxPos] = useState({ x: 0, y: 0 });
-  const [activeSection, setActiveSection] = useState<string>("#top");
-  const menuRef = useRef<HTMLDivElement>(null);
-  const buttonRef = useRef<HTMLButtonElement>(null);
-
-  const { line1, line2 } = useNameParts(portfolio.person.name);
+  const [active, setActive] = useState<string>("");
 
   useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (
-        isMenuOpen &&
-        menuRef.current &&
-        buttonRef.current &&
-        !menuRef.current.contains(event.target as Node) &&
-        !buttonRef.current.contains(event.target as Node)
-      ) {
-        setIsMenuOpen(false);
-      }
-    };
-
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, [isMenuOpen]);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 18);
+    const onScroll = () => setScrolled(window.scrollY > 8);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   useEffect(() => {
-    const onScroll = () => {
-      const winHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const scrolled = (window.scrollY / winHeight) * 100;
-      setScrollProgress(Math.max(0, Math.min(100, scrolled)));
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  useEffect(() => {
-    if (window.matchMedia("(pointer: coarse)").matches) return;
-    const onMove = (e: MouseEvent) => {
-      const x = (e.clientX / window.innerWidth - 0.5) * 20;
-      const y = (e.clientY / window.innerHeight - 0.5) * 20;
-      setParallaxPos({ x, y });
-    };
-    window.addEventListener("mousemove", onMove);
-    return () => window.removeEventListener("mousemove", onMove);
-  }, []);
-
-  useEffect(() => {
-    const ids = ["top", "services", "projects", "experience", "skills", "education", "contact"];
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveSection(`#${entry.target.id}`);
-          }
+          if (entry.isIntersecting) setActive(entry.target.id);
         });
       },
-      { threshold: 0.25, rootMargin: "-10% 0% -60% 0%" }
+      { rootMargin: "-40% 0% -55% 0%" },
     );
-
-    ids.forEach((id) => {
+    ["top", ...sections.map((s) => s.id)].forEach((id) => {
       const el = document.getElementById(id);
       if (el) observer.observe(el);
     });
-
     return () => observer.disconnect();
   }, []);
 
-  const toggleTheme = () => {
-    setTheme(isDark ? "light" : "dark");
-  };
-
-  const menuItems: Array<{ label: string; href: string; highlight?: boolean }> =
-    [
-      { label: "HOME", href: "#top", highlight: true },
-      { label: "ABOUT", href: "#about" },
-      { label: "SERVICES", href: "#services" },
-      { label: "PROJECTS", href: "#projects" },
-      { label: "EXPERIENCE", href: "#experience" },
-      { label: "EDUCATION", href: "#education" },
-      { label: "CONTACT", href: "#contact" },
-    ];
+  useEffect(() => {
+    if (!isMenuOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setIsMenuOpen(false);
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [isMenuOpen]);
 
   return (
-    <div className="site-shell min-h-full text-[var(--foreground)] transition-colors">
-      <BackgroundMotion />
-      <BackgroundFX />
-      <Cursor />
-      <div className="scroll-progress" style={{ width: `${scrollProgress}%` }} />
-
+    <div className="relative min-h-full bg-background text-foreground">
       <header
-        className={`sheet-header fixed top-0 right-0 left-0 z-50 px-5 py-4 sm:px-6 ${
-          scrolled ? "is-scrolled" : ""
+        className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-150 ${
+          scrolled || isMenuOpen
+            ? "border-hairline bg-background"
+            : "border-transparent bg-transparent"
         }`}
       >
-        <nav className="mx-auto flex max-w-screen-2xl items-center justify-between">
-          <div className="relative">
+        <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6 lg:px-8">
+          <a
+            href="#top"
+            className="text-[17px] font-medium tracking-[-0.01em] text-foreground"
+          >
+            {displayName}
+          </a>
+
+          <div className="flex items-center gap-1">
+            <ul className="mr-2 hidden items-center gap-1 md:flex">
+              {navLinks.map((l) => (
+                <li key={l.id}>
+                  <a
+                    href={`#${l.id}`}
+                    className={`inline-flex h-9 items-center rounded-lg px-3 text-sm transition-colors duration-150 hover:text-foreground ${
+                      active === l.id ? "text-foreground" : "text-secondary"
+                    }`}
+                  >
+                    {l.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <a
+              href="#contact"
+              className="mr-1 hidden h-9 items-center rounded-lg border border-hairline-strong px-4 text-sm font-medium text-foreground transition-colors duration-150 hover:bg-raised md:inline-flex"
+            >
+              Contact
+            </a>
+            <ThemeButton />
             <button
-              ref={buttonRef}
               type="button"
-              className="z-50 p-2 text-[var(--muted)] transition-colors duration-300 hover:text-[var(--foreground)]"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-secondary transition-colors duration-150 hover:bg-raised hover:text-foreground md:hidden"
               aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={isMenuOpen}
               onClick={() => setIsMenuOpen((v) => !v)}
             >
               {isMenuOpen ? (
-                <X className="h-7 w-7" strokeWidth={2} />
+                <X className="h-[18px] w-[18px]" strokeWidth={1.5} />
               ) : (
-                <Menu className="h-7 w-7" strokeWidth={2} />
+                <Menu className="h-[18px] w-[18px]" strokeWidth={1.5} />
               )}
             </button>
-
-            {isMenuOpen ? (
-              <div
-                ref={menuRef}
-                className="sheet-panel absolute top-full left-0 z-[100] mt-2 w-[210px] p-3 md:w-[240px]"
-              >
-                {menuItems.map((item) => {
-                  const isActive = activeSection === item.href;
-                  return (
-                    <a
-                      key={item.label}
-                      href={item.href}
-                      className={`block cursor-pointer px-2 py-1.5 font-display text-lg font-semibold tracking-tight transition-colors duration-300 md:text-xl border-b-2 border-transparent pb-1 ${
-                        isActive
-                          ? "text-[var(--accent)] border-[var(--accent)]"
-                          : "text-[var(--foreground)] hover:text-[var(--accent)]"
-                      }`}
-                    >
-                      {item.label}
-                    </a>
-                  );
-                })}
-              </div>
-            ) : null}
           </div>
-
-          <button
-            type="button"
-            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            className="font-display cursor-pointer border-none bg-transparent p-0 text-2xl font-bold tracking-tight text-[var(--foreground)] select-none sm:text-3xl"
-            aria-label="Back to top"
-          >
-            <span className="text-[var(--accent)]">
-              {line1.trim().slice(0, 1).toUpperCase()}
-            </span>
-            <span className="ml-1 hidden text-sm font-medium tracking-[0.18em] text-[var(--muted)] uppercase sm:inline">
-              {line2}
-            </span>
-          </button>
-
-          <Magnetic strength={0.3}>
-            <button
-              type="button"
-              onClick={toggleTheme}
-              className="relative h-8 w-14 border border-[var(--panel-border)] bg-transparent transition-colors hover:border-[var(--accent)]"
-              aria-label="Toggle theme"
-            >
-              <div
-                className={`absolute top-1.5 h-4 w-4 bg-[var(--foreground)] transition-transform duration-300 ${
-                  isDark ? "translate-x-8" : "translate-x-1.5"
-                }`}
-              />
-            </button>
-          </Magnetic>
         </nav>
+
+        {isMenuOpen ? (
+          <div className="border-t border-hairline bg-background md:hidden">
+            <ul className="mx-auto max-w-6xl px-4 py-2">
+              {sections.map((s) => (
+                <li key={s.id}>
+                  <a
+                    href={`#${s.id}`}
+                    onClick={() => setIsMenuOpen(false)}
+                    className={`flex h-11 items-center rounded-lg px-2 text-[15px] transition-colors duration-150 hover:bg-raised ${
+                      active === s.id ? "text-foreground" : "text-secondary"
+                    }`}
+                  >
+                    {s.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
       </header>
 
-      <main id="top" className="relative">
-        <section className="relative flex min-h-screen flex-col justify-center px-4 pb-24 pt-28 sm:px-6 lg:px-8">
-          <div className="mx-auto grid w-full max-w-6xl items-center gap-10 lg:grid-cols-[1.15fr_0.85fr]">
+      {/* Stage rail: the page as a pipeline, the section you are in is the running stage */}
+      <nav
+        aria-label="Sections"
+        className="fixed top-1/2 left-8 z-40 hidden -translate-y-1/2 min-[1440px]:block"
+      >
+        <ol className="relative flex flex-col gap-3 before:absolute before:top-1 before:bottom-1 before:left-[3.5px] before:w-px before:bg-hairline-strong">
+          {sections.map((s) => {
+            const on = active === s.id;
+            return (
+              <li key={s.id}>
+                <a href={`#${s.id}`} className="group relative flex items-center gap-3">
+                  <span
+                    className={`relative h-2 w-2 rounded-full border transition-colors duration-150 ${
+                      on
+                        ? "border-transparent bg-accent"
+                        : "border-hairline-strong bg-background group-hover:bg-muted"
+                    }`}
+                  />
+                  <span
+                    className={`font-mono text-xs transition-opacity duration-150 ${
+                      on
+                        ? "text-foreground opacity-100"
+                        : "text-muted opacity-0 group-hover:opacity-100"
+                    }`}
+                  >
+                    {s.label}
+                  </span>
+                </a>
+              </li>
+            );
+          })}
+        </ol>
+      </nav>
+
+      <main>
+        {/* Hero */}
+        <section id="top" className="relative overflow-hidden">
+          <div className="hero-field" aria-hidden />
+          <div className="relative mx-auto grid min-h-[100svh] max-w-6xl items-center gap-12 px-6 pt-28 pb-20 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:px-8 lg:pt-24">
             <div>
-              <p className="font-mono-accent mb-5 text-[11px] font-medium tracking-[0.3em] text-[var(--muted)] uppercase">
-                {portfolio.person.title}
+              <p className="rise flex items-center gap-2 text-sm text-secondary">
+                Computer Systems Engineer
+                <span className="text-muted" aria-hidden>
+                  ·
+                </span>
+                {person.location}
               </p>
 
-              <div className="relative">
-                <h1
-                  className="font-display text-[clamp(3rem,10vw,6rem)] font-extrabold leading-none tracking-[-0.03em] uppercase text-[var(--accent)]"
+              <h1 className="rise rise-1 mt-6 text-[44px] leading-[1.04] font-medium tracking-[-0.03em] text-foreground sm:text-[64px] lg:text-[72px]">
+                {displayName}
+              </h1>
+
+              <p className="rise rise-2 mt-6 max-w-[36rem] text-lg leading-[30px] text-pretty text-secondary sm:text-xl">
+                Automating cloud-native systems, Kubernetes platforms and delivery
+                pipelines, plus production websites that ship clean
+              </p>
+
+              <div className="rise rise-3 mt-10 flex flex-wrap items-center gap-3">
+                <a
+                  href="#projects"
+                  className="inline-flex h-12 items-center gap-2 rounded-[10px] bg-accent px-5 text-[15px] font-medium text-accent-ink transition-[filter,transform] duration-150 hover:brightness-95 active:scale-[0.98]"
                 >
-                  {line1.toUpperCase()}
-                </h1>
-                {line2 ? (
-                  <h1
-                    className="font-display text-[clamp(3rem,10vw,6rem)] font-extrabold leading-none tracking-[-0.03em] uppercase text-[var(--foreground)]"
-                  >
-                    {line2.toUpperCase()}
-                  </h1>
-                ) : null}
+                  View projects
+                  <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
+                </a>
+                <a
+                  href={`mailto:${person.email}`}
+                  className="inline-flex h-12 items-center rounded-[10px] border border-hairline-strong bg-surface px-5 text-[15px] font-medium text-foreground transition-colors duration-150 hover:bg-raised"
+                >
+                  Hire me
+                </a>
               </div>
 
-              <p className="mt-6 max-w-xl text-base leading-8 text-[var(--foreground)]/95 sm:text-lg">
-                {portfolio.person.tagline}
-              </p>
-
-              <div className="mt-10 flex flex-wrap gap-8 text-sm">
-                <div className="flex flex-col gap-1">
-                  <span className="stat-wrap">
-                    <span className="stat-number font-display text-xl font-extrabold text-[var(--accent)]">+12</span>
-                    <span className="text-[var(--muted)]">Projects</span>
-                  </span>
-                  <p className="text-[10px] uppercase tracking-[0.2em] text-[var(--muted)]">
-                    Freelance & personal
-                  </p>
-                </div>
-                <div className="flex flex-col gap-1">
-                  <span className="stat-wrap">
-                    <span className="stat-number font-display text-xl font-extrabold text-[var(--accent)]">+2</span>
-                    <span className="text-[var(--muted)]">Years</span>
-                  </span>
-                  <p className="text-[10px] uppercase tracking-[0.2em] text-[var(--muted)]">
-                    Cloud & DevOps experience
-                  </p>
-                </div>
-                <div className="flex flex-col gap-1">
-                  <span className="stat-wrap">
-                    <span className="stat-number font-display text-xl font-extrabold text-[var(--accent)]">+6</span>
-                    <span className="text-[var(--muted)]">Certs</span>
-                  </span>
-                  <p className="text-[10px] uppercase tracking-[0.2em] text-[var(--muted)]">
-                    Cloud, Kubernetes, Security
-                  </p>
-                </div>
-              </div>
-
-              <div className="hero-cta mt-8 flex flex-wrap gap-3">
-                <Magnetic strength={0.35}>
-                  <a
-                    href="#projects"
-                    className="inline-flex items-center gap-2 border border-[var(--accent)] bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-[var(--accent-ink)] transition-colors hover:bg-transparent hover:text-[var(--accent)]"
-                  >
-                    View work
-                    <ArrowUpRight className="h-4 w-4" />
-                  </a>
-                </Magnetic>
-                <Magnetic strength={0.35}>
-                  <a
-                    href={`mailto:${portfolio.person.email}`}
-                    className="inline-flex items-center gap-2 border border-[var(--panel-border)] bg-transparent px-5 py-3 text-sm font-semibold text-[var(--foreground)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
-                  >
-                    Hire me
-                  </a>
-                </Magnetic>
-              </div>
+              <dl className="rise rise-3 mt-14 grid max-w-[40rem] grid-cols-3 gap-6 border-t border-hairline pt-6">
+                {stats.map((s) => (
+                  <div key={s.label}>
+                    <dt className="sr-only">{s.label}</dt>
+                    <dd className="font-mono text-[28px] leading-none font-medium text-foreground tabular-nums">
+                      {s.value}
+                    </dd>
+                    <dd className="mt-2 text-[13px] leading-5 text-secondary">{s.label}</dd>
+                  </div>
+                ))}
+              </dl>
             </div>
 
-            <div className="mx-auto w-full max-w-sm lg:max-w-none parallax-wrap">
-              <div className="parallax-img corner-frame relative aspect-[4/5] w-full overflow-hidden border border-[var(--panel-border)]" style={{ transform: `translate3d(${parallaxPos.x}px, ${parallaxPos.y}px, 0)` }}>
+            {/* Portrait with the deploy log, the hero's moment */}
+            <div className="relative mx-auto w-full max-w-[400px] lg:mr-0">
+              <div className="relative aspect-[5/6] w-full overflow-hidden rounded-2xl border border-hairline bg-[#0b0b0b]">
                 <Image
                   src="/Amirp.png"
-                  alt={`${portfolio.person.name} profile`}
+                  alt={`Portrait of ${displayName}`}
                   fill
-                  sizes="(max-width: 1024px) 360px, 420px"
+                  sizes="400px"
                   className="object-cover"
                   priority
                 />
               </div>
+
+              <figure
+                aria-label="Typical delivery pipeline"
+                className="mt-4 rounded-xl border border-hairline bg-surface p-4"
+              >
+                <figcaption className="flex items-center justify-between border-b border-hairline pb-3">
+                  <span className="font-mono text-xs text-secondary">deploy · main</span>
+                  <span className="inline-flex items-center gap-2 font-mono text-xs text-foreground">
+                    <span className="live-dot" aria-hidden />
+                    passing
+                  </span>
+                </figcaption>
+                <ol className="mt-3 grid grid-cols-1 gap-x-5 gap-y-2 sm:grid-cols-2">
+                  {pipeline.map((p) => (
+                    <li key={p.stage} className="flex items-center gap-2 text-[13px] leading-5 whitespace-nowrap">
+                      <Check className="h-4 w-4 shrink-0 text-muted" strokeWidth={1.5} aria-hidden />
+                      <span className="text-foreground">{p.stage}</span>
+                      <span className="ml-auto font-mono text-xs text-muted">{p.tool}</span>
+                    </li>
+                  ))}
+                </ol>
+              </figure>
             </div>
           </div>
-
-          <button
-            type="button"
-            className="scroll-hint absolute bottom-8 left-1/2 -translate-x-1/2 text-[var(--muted)] transition-colors hover:text-[var(--foreground)]"
-            aria-label="Scroll down"
-            onClick={() =>
-              document
-                .querySelector("#services")
-                ?.scrollIntoView({ behavior: "smooth", block: "start" })
-            }
-          >
-            <ChevronDown className="h-6 w-6 md:h-7 md:w-7" />
-          </button>
         </section>
 
-        <Section id="about" eyebrow="About Me" title="About" delay={0} titleVariant="section">
-          <div className="max-w-3xl text-sm leading-8 text-[var(--foreground)]/90 sm:text-base">
-            {portfolio.person.profile}
-          </div>
+        <Section id="about" index={1} title="About">
+          <p className="max-w-[42rem] text-lg leading-8 text-secondary">
+            {person.profile}
+          </p>
         </Section>
 
-        <Section id="services" eyebrow="What I build" title="Services" delay={1} titleVariant="section">
-          <div className="space-y-0">
+        <Section id="services" index={2} title="Services" intro="What I build for teams and businesses">
+          <div>
             {services.map((s) => (
               <article
-                key={s.n}
-                className="grid gap-4 border-t border-[var(--panel-border)] py-8 first:border-t-0 first:pt-0 md:grid-cols-[5rem_1fr]"
+                key={s.title}
+                className="grid gap-3 border-t border-hairline py-8 first:border-t-0 first:pt-0 md:grid-cols-[1fr_1.2fr] md:gap-8"
               >
-                <p className="font-mono-accent text-sm text-[var(--accent)]">
-                  {s.n}
-                </p>
+                <h3 className="text-xl leading-7 font-medium text-foreground">{s.title}</h3>
                 <div>
-                  <p className="text-xs font-semibold tracking-[0.2em] text-[var(--muted)] uppercase">
-                    {s.label}
-                  </p>
-                  <h3 className="font-display mt-2 text-xl font-semibold tracking-tight sm:text-2xl">
-                    {s.title}
-                  </h3>
-                  <p className="mt-3 max-w-2xl text-sm leading-7 text-[var(--foreground)]/90">
-                    {s.copy}
-                  </p>
+                  <p className="text-[15px] leading-6 text-secondary">{s.copy}</p>
                   <div className="mt-4 flex flex-wrap gap-2">
                     {s.tags.map((t) => (
                       <Tag key={t}>{t}</Tag>
@@ -434,231 +341,161 @@ export default function Home() {
           </div>
         </Section>
 
-        <Section id="projects" eyebrow="Work" title="Projects & freelance" delay={2} titleVariant="project">
+        <Section id="projects" index={3} title="Projects" intro="Freelance work and personal builds">
           <div>
-            {portfolio.personalProjects.map((p) => (
-              <ProjectCard key={p.title} project={p} />
+            {portfolio.personalProjects.map((p, i) => (
+              <ProjectCard key={p.title} project={p} index={i} />
             ))}
           </div>
         </Section>
 
-        <Section id="experience" eyebrow="Career" title="Experience" delay={3} titleVariant="experience">
-          <div className="space-y-0">
-            {portfolio.experience.map((e, i) => (
+        <Section id="experience" index={4} title="Experience">
+          <div>
+            {portfolio.experience.map((e) => (
               <article
                 key={`${e.org}-${e.start}`}
-                className="index-row group border-t border-[var(--panel-border)] py-8 first:border-t-0 first:pt-2"
+                className="grid gap-3 border-t border-hairline py-8 first:border-t-0 first:pt-0 md:grid-cols-[160px_1fr] md:gap-6"
               >
-                <div className="grid gap-6 lg:grid-cols-[7rem_1fr] lg:gap-8">
-                  <div className="flex items-baseline gap-3 lg:flex-col lg:items-start">
-                    <span className="font-mono-accent text-sm font-medium text-[var(--accent)] tabular-nums">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <span className="font-mono-accent text-xs tracking-wide text-[var(--muted)]">
-                      {e.start} – {e.end}
-                    </span>
-                  </div>
-                  <div>
-                    <h3 className="font-display text-xl font-extrabold tracking-tight transition-colors group-hover:text-[var(--accent)] sm:text-2xl">
-                      {e.org}
-                    </h3>
-                    <p className="mt-0.5 font-mono-accent text-[11px] uppercase tracking-[0.25em] text-[var(--muted)]">
-                      {e.location}
-                    </p>
-                    <ul className="mt-4 max-w-2xl space-y-2 text-sm leading-7 text-[var(--muted)]">
-                      {e.bullets.map((b) => (
-                        <li key={b} className="flex gap-3">
-                          <span className="mt-2.5 h-1.5 w-1.5 shrink-0 bg-[var(--accent)]" aria-hidden />
-                          <span className="text-[var(--foreground)]/90">{b}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+                <p className="font-mono text-xs leading-7 text-muted tabular-nums">
+                  {e.start} – {e.end}
+                </p>
+                <div>
+                  <h3 className="text-xl leading-7 font-medium text-foreground">{e.org}</h3>
+                  <p className="mt-1 text-sm leading-5 text-muted">{e.location}</p>
+                  <ul className="mt-4 max-w-2xl space-y-2 text-[15px] leading-6 text-secondary">
+                    {e.bullets.map((b) => (
+                      <li key={b} className="flex gap-3">
+                        <span className="mt-[11px] h-px w-3 shrink-0 bg-hairline-strong" aria-hidden />
+                        <span>{b}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               </article>
             ))}
           </div>
         </Section>
 
-        <Section id="skills" eyebrow="Toolkit" title="Technical skills" delay={4} titleVariant="section">
-          <div className="space-y-8">
+        <Section id="skills" index={5} title="Skills" intro="Tools I use in production and in my own builds">
+          <dl>
             {Object.entries(portfolio.skills).map(([group, items]) => (
-              <div key={group}>
-                <div className="flex items-baseline justify-between gap-3 mb-3">
-                  <h3 className="font-mono-accent text-xs font-medium tracking-[0.22em] text-[var(--muted)] uppercase">
-                    {group}
-                  </h3>
-                  <span className="font-mono-accent text-xs text-[var(--muted)] tabular-nums">
-                    {items.length} tools
-                  </span>
-                </div>
-                <div className="space-y-3">
+              <div
+                key={group}
+                className="grid gap-3 border-t border-hairline py-5 first:border-t-0 first:pt-0 md:grid-cols-[220px_1fr] md:gap-6"
+              >
+                <dt className="text-[15px] leading-6 text-foreground">{group}</dt>
+                <dd className="flex flex-wrap gap-2">
                   {items.map((skill) => (
-                    <div
-                      key={skill.name}
-                      className="skill-row group relative"
-                    >
-                      <div className="flex items-baseline justify-between gap-2 mb-1">
-                        <span className="font-medium text-[var(--foreground)]">
-                          {skill.name}
-                        </span>
-                        <span
-                          className="font-mono-accent text-[10px] font-medium uppercase tracking-[0.15em] text-[var(--muted)] tabular-nums"
-                        >
-                          {skill.level}%
-                        </span>
-                      </div>
-                      <div className="bar-3d h-1 w-full bg-[var(--panel-border)] overflow-hidden">
-                        <span
-                          className="h-full bg-[var(--accent)] block reveal-draft"
-                          style={{ width: `${skill.level}%` }}
-                        />
-                      </div>
-                    </div>
+                    <Tag key={skill.name}>{skill.name}</Tag>
                   ))}
-                </div>
+                </dd>
               </div>
             ))}
-          </div>
+          </dl>
         </Section>
 
-        <Section id="education" eyebrow="Background" title="Education, certifications & languages" delay={5} titleVariant="section">
-          <div className="space-y-0">
-            {[
-              {
-                n: "01",
-                label: "Education",
-                items: portfolio.education.map((ed, i) => ({
-                  title: ed.degree,
-                  meta: ed.org,
-                  meta2: ed.years,
-                })),
-              },
-              {
-                n: "02",
-                label: "Certifications",
-                items: portfolio.certifications.map((c) => ({
-                  title: c,
-                  meta: "",
-                })),
-              },
-              {
-                n: "03",
-                label: "Languages",
-                items: portfolio.languages.map((l) => ({
-                  title: l.name,
-                  meta: l.level,
-                })),
-              },
-            ].map((section) => (
-              <article key={section.n} className="index-row group border-t border-[var(--panel-border)] py-8 first:border-t-0 first:pt-2">
-                <div className="flex items-baseline gap-3 lg:flex-col lg:items-start gap-4">
-                  <span className="font-mono-accent text-sm font-medium text-[var(--accent)] tabular-nums">
-                    {section.n}
-                  </span>
-                  <div>
-                    <h3 className="font-mono-accent text-xs font-medium tracking-[0.3em] text-[var(--muted)] uppercase">
-                      {section.label}
-                    </h3>
-                    <ul className="mt-4 max-w-2xl space-y-3 text-sm leading-7">
-                      {section.items.map((item, j) => (
-                        <li key={j} className="flex flex-col lg:flex-row lg:items-baseline lg:justify-between gap-2">
-                          <span className="font-medium text-[var(--foreground)]">{item.title}</span>
-                          {item.meta ? (
-                            <span className="font-mono-accent text-xs text-[var(--muted)] tabular-nums">
-                              {item.meta}
-                            </span>
-                          ) : null}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-        </Section>
-
-        <Section id="contact" eyebrow="Let’s talk" title="Contact" delay={6} titleVariant="section">
-          <div className="sheet-panel overflow-hidden p-8 sm:p-12 border-[var(--panel-border)]">
-            <div className="grid gap-8 lg:grid-cols-[1fr_400px]">
-              <div className="max-w-xl">
-                <p className="font-display text-2xl font-extrabold tracking-tight sm:text-3xl uppercase">
-                  Want cloud delivery, Kubernetes, or a production website?
-                </p>
-                <p className="mt-3 text-sm leading-7 text-[var(--muted)]">
-                  Send your goals and constraints. I’ll reply with a clear plan,
-                  timeline, and the fastest path to production.
-                </p>
-              </div>
-
-              <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:gap-8">
-                <div>
-                  <p className="font-mono-accent text-[10px] tracking-[0.22em] text-[var(--muted)] uppercase">
-                    Email
-                  </p>
-                  <a
-                    className="mt-1 block text-base font-semibold underline decoration-[var(--accent)] underline-offset-4"
-                    href={`mailto:${portfolio.person.email}`}
+        <Section id="education" index={6} title="Education" intro="Degrees, certifications and languages">
+          <div className="space-y-10">
+            <div>
+              <h3 className="text-sm text-muted">Degrees</h3>
+              <ul className="mt-3">
+                {portfolio.education.map((ed) => (
+                  <li
+                    key={ed.degree}
+                    className="flex flex-col gap-1 border-t border-hairline py-4 first:border-t-0 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
                   >
-                    {portfolio.person.email}
-                  </a>
-                </div>
-                <div>
-                  <p className="font-mono-accent text-[10px] tracking-[0.22em] text-[var(--muted)] uppercase">
-                    Phone
-                  </p>
-                  <a
-                    className="mt-1 block text-base font-semibold underline decoration-[var(--accent)] underline-offset-4"
-                    href={`tel:${portfolio.person.phone.replace(/\s+/g, "")}`}
-                  >
-                    {portfolio.person.phone}
-                  </a>
-                </div>
-              </div>
+                    <div>
+                      <p className="text-[15px] leading-6 text-foreground">{ed.degree}</p>
+                      <p className="text-sm leading-5 text-secondary">{ed.org}</p>
+                    </div>
+                    <p className="shrink-0 font-mono text-xs text-muted tabular-nums">{ed.years}</p>
+                  </li>
+                ))}
+              </ul>
             </div>
 
-            <div className="mt-8 flex flex-wrap gap-3 border-t border-[var(--panel-border)] pt-6">
-              {portfolio.person.links.map((l) => (
+            <div>
+              <h3 className="text-sm text-muted">Certifications</h3>
+              <ul className="mt-3">
+                {portfolio.certifications.map((c) => (
+                  <li
+                    key={c}
+                    className="border-t border-hairline py-3 text-[15px] leading-6 text-foreground first:border-t-0"
+                  >
+                    {c}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div>
+              <h3 className="text-sm text-muted">Languages</h3>
+              <ul className="mt-3 flex flex-wrap gap-x-10 gap-y-3">
+                {portfolio.languages.map((l) => (
+                  <li key={l.name} className="flex items-baseline gap-3 text-[15px] text-foreground">
+                    {l.name}
+                    <span className="font-mono text-xs text-muted">{l.level}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </Section>
+
+        <Section id="contact" index={7} title="Contact">
+          <div className="rounded-2xl border border-hairline bg-surface p-6 sm:p-10">
+            <p className="max-w-xl text-[28px] leading-[1.2] font-medium tracking-[-0.01em] text-foreground">
+              Need cloud delivery, a Kubernetes platform or a production website?
+            </p>
+            <p className="mt-4 max-w-xl text-[15px] leading-6 text-secondary">
+              Send your goals and constraints. I’ll reply with a clear plan, a
+              timeline and the shortest path to production.
+            </p>
+
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <a
+                href={`mailto:${person.email}`}
+                className="inline-flex h-11 items-center gap-2 rounded-[10px] bg-accent px-5 text-[15px] font-medium text-accent-ink transition-[filter,transform] duration-150 hover:brightness-95 active:scale-[0.98]"
+              >
+                {person.email}
+              </a>
+              <a
+                href={`tel:${person.phone.replace(/\s+/g, "")}`}
+                className="inline-flex h-11 items-center rounded-[10px] border border-hairline-strong px-5 font-mono text-sm text-foreground transition-colors duration-150 hover:bg-raised"
+              >
+                {person.phone}
+              </a>
+            </div>
+
+            <div className="mt-8 flex flex-wrap gap-6 border-t border-hairline pt-6">
+              {person.links.map((l) => (
                 <a
                   key={l.href}
-                  className="inline-flex items-center gap-2 border border-[var(--panel-border)] bg-transparent px-4 py-2 text-sm font-semibold transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
                   href={l.href}
                   target="_blank"
                   rel="noreferrer"
+                  className="group inline-flex items-center gap-1.5 text-[15px] text-secondary transition-colors duration-150 hover:text-foreground"
                 >
                   {l.label}
-                  <ArrowUpRight className="h-3.5 w-3.5" />
+                  <ArrowUpRight
+                    className="h-4 w-4 text-muted transition-colors duration-150 group-hover:text-foreground"
+                    strokeWidth={1.5}
+                  />
                 </a>
               ))}
             </div>
           </div>
         </Section>
 
-        <footer className="border-t border-[var(--panel-border)] py-10">
-          <div className="mx-auto flex w-full max-w-6xl flex-col gap-4 px-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
-            <div className="flex items-center gap-4 text-sm text-[var(--muted)]">
-              <p>
-                © {new Date().getFullYear()} {portfolio.person.name}.
-              </p>
-              <div className="signature-stamp">
-                <svg viewBox="0 0 24 24" width="24" height="24">
-                  <text x="50%" y="60%" dominantBaseline="middle" textAnchor="middle">
-                    LABIDI
-                  </text>
-                  <text x="50%" y="85%" dominantBaseline="middle" textAnchor="middle">
-                    ENG
-                  </text>
-                </svg>
-              </div>
-            </div>
-            <p className="font-mono-accent text-xs tracking-[0.18em] uppercase">
-              Cloud · DevOps · Delivery
+        <footer className="border-t border-hairline">
+          <div className="mx-auto flex max-w-6xl flex-col gap-2 px-6 py-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between lg:px-8">
+            <p>
+              © {new Date().getFullYear()} {displayName}
             </p>
+            <p className="font-mono text-xs">Cloud · DevOps · Delivery</p>
           </div>
         </footer>
       </main>
     </div>
   );
 }
-
