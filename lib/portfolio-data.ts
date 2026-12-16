@@ -157,6 +157,35 @@ export const portfolio = {
       ],
     },
     {
+      title: "Hasanat Planner",
+      subtitle: "Privacy-first Ramadan planner in French, Arabic (RTL) and English",
+      description: [
+        "Free web app that builds a personal Ramadan plan for adults and families: 30-day calendar, Quran reading plan, age-based good deeds for children, printable A4 PDF and a mobile checklist.",
+        "No backend, no accounts, no tracking: everything runs in the browser and progress stays on the device. Works offline and installs on the phone as an app.",
+        "Static site on Cloudflare Pages with security headers, sitemap and hreflang SEO, and GitHub Actions CI on every push.",
+      ],
+      highlights: [
+        "CI: lint, type check, 158 unit tests and Playwright end-to-end tests with accessibility checks",
+        "Full right-to-left Arabic, including a PDF generated in the browser with correctly joined Arabic text",
+        "Offline mode with a service worker, plus a tasbih counter and calendar reminders",
+      ],
+      tech: [
+        "Astro",
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "Vitest",
+        "Playwright",
+        "GitHub Actions",
+        "Cloudflare Pages",
+        "PWA",
+      ],
+      links: [
+        { label: "Live", href: "https://hasanatplanner.pages.dev" },
+        { label: "Source", href: "https://github.com/Amir-Abidi544/ramadan-planner" },
+      ],
+    },
+    {
       title: "Espace Cosmétologie & Soins au Laser (Freelance)",
       subtitle: "Vercel deployment + WhatsApp API + social media + maps",
       description: [
